@@ -1,0 +1,166 @@
+LabelEarth
+Copyright (c) 2024-Present Witold Maćków, West Pomeranian University of Technology in Szczecin
+
+LabelEarth's own code is released under the MIT License (see LICENSE).
+This file lists third-party material that is included in the repository or
+used at runtime, and the licenses that apply to it.
+
+
+===============================================================================
+1. Code derived from labelImg
+===============================================================================
+
+LabelEarth is a substantially extended fork of labelImg
+  https://github.com/tzutalin/labelImg
+  Copyright (c) 2015-Present Tzutalin
+  License: MIT (the notice is reproduced in LICENSE)
+
+The following files originate from labelImg and have been modified, in most
+cases extensively:
+
+  labelEarth.py                      (from labelImg.py)
+  gui/canvas.py
+  gui/shape.py
+  gui/lib.py                         (labelImg libs/lib.py, later libs/utils.py)
+  gui/labelDialog.py
+  gui/toolBar.py
+  gui/zoomWidget.py
+  gui/stringBundle.py
+  gui/hashableQListWidgetItem.py
+  libs/settings.py
+  libs/constants.py
+  resources.qrc
+  resources/strings/strings.properties
+
+All other files were written for LabelEarth.
+
+
+===============================================================================
+2. Icons (resources/icons/)
+===============================================================================
+
+2.1 Lucide icons
+
+The following icons are 32x32 px PNG renderings (stroke colour #444444) of
+SVG icons from Lucide (https://lucide.dev, https://github.com/lucide-icons/lucide):
+
+  File             Lucide icon
+  ---------------  ----------------
+  close.png        folder-minus
+  copy.png         copy
+  delete.png       trash-2        (*)
+  edit.png         square-pen
+  file.png         folder-plus
+  fit-width.png    move-horizontal
+  fit-window.png   maximize       (*)
+  labels.png       tags
+  measure.png      ruler
+  next.png         chevron-right  (*)
+  open.png         folder-open
+  prev.png         chevron-left   (*)
+  quit.png         log-out        (*)
+  rejected.png     circle-x
+  save.png         save
+  save-as.png      save-all
+  undo.png         undo-2
+  zoom.png         search         (*)
+  zoom-in.png      zoom-in        (*)
+  zoom-out.png     zoom-out       (*)
+
+Lucide icons are licensed under the ISC License. Icons marked (*) are derived
+from Feather and are additionally covered by the MIT License of Feather.
+Both license texts follow.
+
+-------------------------------------------------------------------------------
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+-------------------------------------------------------------------------------
+The MIT License (MIT) (for the Lucide icons derived from Feather)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-------------------------------------------------------------------------------
+
+2.2 Original LabelEarth icons
+
+  app.png
+  label_pointer.png, label_rectangle.png, label_polygon.png,
+  label_freehand.png, label_brush.png, label_magic.png
+
+These icons were created for LabelEarth by the author (Affinity Photo,
+April 2026) and are covered by the MIT License in LICENSE. The label_*
+tool icons were drawn by hand after common toolbar motifs (pointer,
+rectangle, polygon, freehand line, brush, magic wand); no third-party
+image files were copied into them.
+
+
+===============================================================================
+3. Runtime dependencies (not included in this repository)
+===============================================================================
+
+LabelEarth imports the packages below. They are installed separately from
+PyPI or GitHub and are not redistributed with LabelEarth.
+
+  Package                  License
+  -----------------------  ------------------------------------------------
+  PyQt5                    GPL v3 or Riverbank commercial license
+  Qt 5 (PyQt5-Qt5 wheel)   LGPL v3
+  numpy                    BSD 3-Clause
+  rasterio                 BSD 3-Clause
+  geopandas                BSD 3-Clause
+  shapely                  BSD 3-Clause
+  pyproj                   MIT
+  opencv-python-headless   Apache 2.0 (OpenCV 4.5+); wheel packaging: MIT
+  Pillow                   MIT-CMU (HPND)
+  torch, torchvision       BSD 3-Clause
+  SAM 2 (Meta)             Apache 2.0
+  segment-anything-hq      Apache 2.0 (SysCV/sam-hq)
+  timm                     Apache 2.0
+  huggingface_hub          Apache 2.0
+
+PyQt5 note: LabelEarth's own code is MIT-licensed. Because it uses PyQt5,
+any distribution that bundles PyQt5 (for example a frozen executable or an
+installer that ships Qt) must comply with the GPL v3, or with a commercial
+PyQt5 license. This repository does not include PyQt5; the installers
+download it from PyPI.
+
+
+===============================================================================
+4. Model weights (downloaded on first use, not included in this repository)
+===============================================================================
+
+  Weights                                     Source (Hugging Face)    License
+  ------------------------------------------  -----------------------  ----------
+  SAM 2.1 (tiny / small / base plus / large)  facebook/sam2.1-hiera-*  Apache 2.0
+  SAM-HQ (vit_tiny / vit_b / vit_l / vit_h)   lkeab/hq-sam             Apache 2.0

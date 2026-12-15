@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labelearth"
+dynamic = ["version"]  # from libs/version.py
+description = "Satellite imagery annotation tool with oriented bounding box and segmentation support"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Witold Maćków" },
+]
+maintainers = [
+    { name = "Witold Maćków" },
+]
+keywords = ["annotation", "satellite", "orthophoto", "yolo", "obb", "segmentation", "remote-sensing"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+# Minimal dependencies for the headless core library only.
+# GUI extras are declared under [project.optional-dependencies].
+dependencies = [
+    "numpy>=1.24",
+    "rasterio>=1.3",
+]
+
+[project.optional-dependencies]
+# Full headless core with geospatial processing
+geo = [
+    "geopandas>=0.14",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "opencv-python-headless>=4.8",
+    "Pillow>=9.0",
+]
+# GUI application
+gui = [
+    "PyQt5>=5.15",
+    "geopandas>=0.14",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "opencv-python-headless>=4.8",
+    "Pillow>=9.0",
+]
+# SAM2 / SAM-HQ segmentation modes.  SAM2 itself is not on PyPI: install it
+# from GitHub (the installers do this), see README "Optional: SAM2".
+sam = [
+    "torch>=2.5.1",
+    "torchvision>=0.20.1",
+    "segment-anything-hq>=0.3",
+    "timm>=0.9",
+    "huggingface_hub>=0.20",
+]
+# Everything
+all = [
+    "labelearth[geo,gui,sam]",
+]
+# Development / testing
+dev = [
+    "pytest>=7",
+    "pytest-cov",
+]
+
+[project.scripts]
+labelearth = "labelEarth:main"
+
+[project.urls]
+Repository = "https://github.com/YOUR_ORG/labelEarth"
+
+# ---------------------------------------------------------------------------
+# Package discovery
+# ---------------------------------------------------------------------------
+[tool.setuptools]
+# Top-level modules of the GUI application (entry point `labelearth`).
+# resources.py is generated from resources.qrc (gui/qt_resources.py builds
+# it on first start), so it is not listed here.
+py-modules = ["labelEarth"]
+
+[tool.setuptools.dynamic]
+version = { attr = "libs.version.__version__" }
+
+[tool.setuptools.packages.find]
+# Discover all packages that have an __init__.py:
+#   labelearth_core, libs (no Qt), gui, modules, actions
+where = ["."]
+include = ["labelearth_core*", "libs*", "gui*", "modules*", "actions*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.qrc", "*.properties", "*.png", "*.svg", "*.ico"]
+
+# ---------------------------------------------------------------------------
+# Tests  (pip install -e ".[gui,dev]"; GUI tests need a display or
+#         QT_QPA_PLATFORM=offscreen)
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]

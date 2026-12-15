@@ -1,0 +1,48 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource>
+    <!-- App icon -->
+    <file alias="app">resources/icons/app.png</file>
+
+    <!-- File operations -->
+    <file alias="file">resources/icons/file.png</file>
+    <file alias="open">resources/icons/open.png</file>
+    <file alias="save">resources/icons/save.png</file>
+    <file alias="save-as">resources/icons/save-as.png</file>
+    <file alias="close">resources/icons/close.png</file>
+    <file alias="quit">resources/icons/quit.png</file>
+
+    <!-- Annotation actions -->
+    <file alias="edit">resources/icons/edit.png</file>
+    <file alias="delete">resources/icons/delete.png</file>
+    <file alias="copy">resources/icons/copy.png</file>
+    <file alias="undo">resources/icons/undo.png</file>
+    <file alias="labels">resources/icons/labels.png</file>
+
+    <!-- Image navigation -->
+    <file alias="next">resources/icons/next.png</file>
+    <file alias="prev">resources/icons/prev.png</file>
+    <file alias="rejected">resources/icons/rejected.png</file>
+
+    <!-- View / zoom -->
+    <file alias="zoom">resources/icons/zoom.png</file>
+    <file alias="zoom-in">resources/icons/zoom-in.png</file>
+    <file alias="zoom-out">resources/icons/zoom-out.png</file>
+    <file alias="fit-window">resources/icons/fit-window.png</file>
+    <file alias="fit-width">resources/icons/fit-width.png</file>
+
+    <!-- Colors -->
+
+    <!-- Label type buttons -->
+    <file alias="label_pointer">resources/icons/label_pointer.png</file>
+    <file alias="label_rectangle">resources/icons/label_rectangle.png</file>
+    <file alias="label_polygon">resources/icons/label_polygon.png</file>
+    <file alias="label_freehand">resources/icons/label_freehand.png</file>
+    <file alias="label_brush">resources/icons/label_brush.png</file>
+    <file alias="label_magic">resources/icons/label_magic.png</file>
+    <file alias="measure">resources/icons/measure.png</file>
+
+    <!-- Strings (i18n) -->
+    <file alias="strings">resources/strings/strings.properties</file>
+  </qresource>
+</RCC>
