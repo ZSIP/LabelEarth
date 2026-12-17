@@ -21,7 +21,7 @@ repository-code: "https://github.com/ZSIP/LabelEarth"
 license: MIT
 version: 1.0.0
 # Fill in on the day of the GitHub release, then add the Zenodo DOI:
-# date-released: "2026-12-31"
+date-released: "2026-12-17"
 # doi: 10.5281/zenodo.XXXXXXX
 keywords:
   - annotation
