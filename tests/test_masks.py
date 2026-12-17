@@ -1,7 +1,5 @@
 """Annotation export and tile export write class-index masks of the same type."""
 
-import os
-
 import numpy as np
 import pytest
 
@@ -56,7 +54,9 @@ def test_annotation_and_tile_masks_match(tmp_path, n_classes, dtype):
         project, tile_size=64, fmt="png", output_dirs={},
         mask_dir=str(tmp_path / "tiles"), target_resolution=0,
     )
-    tile = np.array(Image.open(tmp_path / "tiles" / os.listdir(tmp_path / "tiles")[0]))
+    # the tiles folder also holds world files (.pgw); pick the mask image only
+    tile_png = sorted((tmp_path / "tiles").glob("*.png"))[0]
+    tile = np.array(Image.open(tile_png))
 
     assert ann.dtype == tile.dtype == dtype
     # the last class keeps its value (index + 1) in both masks — no overflow
