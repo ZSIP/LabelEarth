@@ -91,8 +91,8 @@ Two installer scripts are provided — choose the one that matches your platform
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_ORG/labelEarth.git
-cd labelEarth
+git clone https://github.com/ZSIP/LabelEarth.git
+cd LabelEarth
 
 # Run the installer (XCB/X11 libs, Python 3.12 if no Python >= 3.10 is found, venv, all packages)
 bash install_linux.sh
@@ -132,8 +132,8 @@ Run the PowerShell installer from the repository root. If no Python 3.10 or newe
 
 ```powershell
 # Clone the repository
-git clone https://github.com/YOUR_ORG/labelEarth.git
-cd labelEarth
+git clone https://github.com/ZSIP/LabelEarth.git
+cd LabelEarth
 
 # Run the installer (Admin NOT required)
 powershell -ExecutionPolicy Bypass -File install_windows.ps1
@@ -170,8 +170,8 @@ powershell -ExecutionPolicy Bypass -File install_windows.ps1 -Sam -CpuOnly
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_ORG/labelEarth.git
-cd labelEarth
+git clone https://github.com/ZSIP/LabelEarth.git
+cd LabelEarth
 
 # 2. Create and activate a virtual environment (Python 3.10+ required)
 python3 -m venv labelEarth_env
@@ -704,13 +704,15 @@ Third-party material retains its own license. [NOTICE](NOTICE) lists the files d
 
 ## Citation
 
-If you use LabelEarth in your research, please cite:
+If you use LabelEarth in your research, please cite the article below.
+To cite a specific version of the software, use the metadata in
+[CITATION.cff](CITATION.cff) (GitHub: "Cite this repository").
 
 ```
 @article{labelearth202x,
   title   = {LabelEarth: an open-source annotation tool for satellite
              imagery with oriented bounding box and segmentation support},
-  author  = {Maćków, Witold},
+  author  = {Maćków, Witold and Bondarewicz, Malwina},
   journal = {SoftwareX},
   year    = {202x},
   doi     = {10.XXXX/softx.XXXX.XXXXXX}

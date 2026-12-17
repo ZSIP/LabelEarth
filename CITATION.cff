@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+title: LabelEarth
+type: software
+abstract: >-
+  LabelEarth is an open-source tool for annotating satellite and aerial
+  orthophoto imagery with oriented bounding boxes (OBB) and segmentation
+  polygons in YOLO format. It supports multichannel georeferenced imagery,
+  bidirectional conversion between GIS vector data and YOLO labels, manual and
+  AI-assisted annotation (GrabCut, SAM2, SAM-HQ), an expert review workflow,
+  and export of images, tiles and ground-truth masks for machine learning.
+  It provides a PyQt5 GUI and a headless Python library (labelearth_core).
+authors:
+  - family-names: Maćków
+    given-names: Witold
+    email: wmackow@zut.edu.pl
+    affiliation: West Pomeranian University of Technology in Szczecin
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/ZSIP/LabelEarth"
+license: MIT
+version: 1.0.0
+# Fill in on the day of the GitHub release, then add the Zenodo DOI:
+# date-released: "2026-12-31"
+# doi: 10.5281/zenodo.XXXXXXX
+keywords:
+  - annotation
+  - remote sensing
+  - GIS
+  - orthophoto
+  - YOLO
+  - oriented bounding box
+  - semantic segmentation
+  - machine learning
+references:
+  - type: software
+    title: LabelImg
+    authors:
+      - name: Tzutalin
+    year: 2015
+    license: MIT
+    repository-code: "https://github.com/tzutalin/labelImg"

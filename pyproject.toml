@@ -11,10 +11,10 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [
-    { name = "Witold Maćków" },
+    { name = "Witold Maćków", email = "wmackow@zut.edu.pl" },
 ]
 maintainers = [
-    { name = "Witold Maćków" },
+    { name = "Witold Maćków", email = "wmackow@zut.edu.pl" },
 ]
 keywords = ["annotation", "satellite", "orthophoto", "yolo", "obb", "segmentation", "remote-sensing"]
 classifiers = [
@@ -76,7 +76,9 @@ dev = [
 labelearth = "labelEarth:main"
 
 [project.urls]
-Repository = "https://github.com/YOUR_ORG/labelEarth"
+Repository = "https://github.com/ZSIP/LabelEarth"
+Documentation = "https://github.com/ZSIP/LabelEarth/blob/main/docs/USER_MANUAL.md"
+Issues = "https://github.com/ZSIP/LabelEarth/issues"
 
 # ---------------------------------------------------------------------------
 # Package discovery
