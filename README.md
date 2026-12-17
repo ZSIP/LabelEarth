@@ -1,5 +1,7 @@
 # LabelEarth
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25337200.svg)](https://doi.org/10.5281/zenodo.25337200)
+
 LabelEarth is a Python tool for annotating satellite and aerial orthophoto imagery with **oriented bounding boxes (OBB)** and **segmentation polygons** in YOLO format, and exports them as YOLO labels or as class-index masks for semantic segmentation.
 
 It provides both a full graphical user interface (GUI) built on PyQt5 and a **headless Python library** (`labelearth_core`) that can be used without a display server in batch pipelines, notebooks, or custom applications.
@@ -707,6 +709,8 @@ Third-party material retains its own license. [NOTICE](NOTICE) lists the files d
 If you use LabelEarth in your research, please cite the article below.
 To cite a specific version of the software, use the metadata in
 [CITATION.cff](CITATION.cff) (GitHub: "Cite this repository").
+The software is archived on Zenodo under the DOI
+[10.5281/zenodo.25337200](https://doi.org/10.5281/zenodo.25337200).
 
 ```
 @article{labelearth202x,

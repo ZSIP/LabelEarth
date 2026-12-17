@@ -16,13 +16,13 @@ authors:
     given-names: Witold
     email: wmackow@zut.edu.pl
     affiliation: West Pomeranian University of Technology in Szczecin
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0000-0003-1905-8854"
 repository-code: "https://github.com/ZSIP/LabelEarth"
 license: MIT
 version: 1.0.0
 # Fill in on the day of the GitHub release, then add the Zenodo DOI:
 date-released: "2026-12-17"
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25337200
 keywords:
   - annotation
   - remote sensing
