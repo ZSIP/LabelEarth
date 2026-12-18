@@ -6,7 +6,7 @@ related to file status (normal/modified/rejected).
 
 import os
 
-from PyQt5.QtGui import QColor
+from PySide6.QtGui import QColor
 
 from libs.image_files import find_sample_image
 

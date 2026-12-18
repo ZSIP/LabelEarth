@@ -3,7 +3,7 @@
 from typing import Optional
 
 import numpy as np
-from PyQt5.QtGui import QImage
+from PySide6.QtGui import QImage
 
 from libs.geo_reader import read_display_rgba
 
@@ -32,8 +32,7 @@ def qimage_to_rgb_numpy(qimage: QImage) -> Optional[np.ndarray]:
         return None
     img = qimage.convertToFormat(QImage.Format_RGB888)
     w, h = img.width(), img.height()
-    ptr = img.bits()
-    ptr.setsize(img.byteCount())
+    ptr = img.constBits()  # memoryview of sizeInBytes() bytes
     # Qt pads each scanline to a 4-byte boundary, so bytesPerLine() may be
     # larger than w * 3.  Reshape using bytesPerLine() and then strip padding.
     bpl = img.bytesPerLine()

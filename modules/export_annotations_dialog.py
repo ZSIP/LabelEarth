@@ -11,8 +11,8 @@ Lets the user choose:
 
 import os
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import (
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
     QDialog,
@@ -86,7 +86,7 @@ class ExportAnnotationsDialog(QDialog):
         note.setWordWrap(True)
         dir_lay.addWidget(note)
 
-        from PyQt5.QtWidgets import QCheckBox
+        from PySide6.QtWidgets import QCheckBox
 
         self._exclude_rejected_cb = QCheckBox("Skip images marked as \u201crejected\u201d")
         self._exclude_rejected_cb.setChecked(True)
@@ -138,7 +138,7 @@ class ExportAnnotationsDialog(QDialog):
         note_raster.setStyleSheet("color: #888; font-size: 11px;")
         res_lay.addRow("", note_raster)
 
-        from PyQt5.QtWidgets import QCheckBox
+        from PySide6.QtWidgets import QCheckBox
 
         self._worldfile_cb = QCheckBox("Create world file (.pgw)")
         self._worldfile_cb.setChecked(True)

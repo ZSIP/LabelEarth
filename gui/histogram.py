@@ -18,8 +18,8 @@ apply_levels(qpixmap, lo, hi, mid) -> QPixmap
 """
 
 import numpy as np
-from PyQt5.QtGui import QImage, QPixmap
-from PyQt5.QtCore import Qt
+from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtCore import Qt
 
 
 def compute_histogram(qimage: QImage, max_pixels: int = 8_000_000) -> np.ndarray:
@@ -43,9 +43,9 @@ def compute_histogram(qimage: QImage, max_pixels: int = 8_000_000) -> np.ndarray
         qimage = qimage.scaled(sw, sh, Qt.KeepAspectRatio, Qt.FastTransformation)
         w, h = qimage.width(), qimage.height()
 
-    ptr = qimage.bits()
-    ptr.setsize(h * qimage.bytesPerLine())
-    arr = np.frombuffer(ptr, dtype=np.uint8).reshape((h, qimage.bytesPerLine()))
+    ptr = qimage.constBits()  # memoryview of h * bytesPerLine() bytes
+    arr = np.frombuffer(ptr, dtype=np.uint8, count=h * qimage.bytesPerLine())
+    arr = arr.reshape((h, qimage.bytesPerLine()))
     arr = arr[:, : w * 4].reshape((h, w, 4))
 
     r = arr[:, :, 2].astype(np.float32)
@@ -65,9 +65,9 @@ def apply_levels(qpixmap: QPixmap, lo: int, hi: int, mid: float) -> QPixmap:
     qimage = qpixmap.toImage().convertToFormat(QImage.Format_ARGB32)
     w, h = qimage.width(), qimage.height()
 
-    ptr = qimage.bits()
-    ptr.setsize(h * qimage.bytesPerLine())
-    arr = np.frombuffer(ptr, dtype=np.uint8).copy().reshape((h, qimage.bytesPerLine()))
+    ptr = qimage.constBits()  # memoryview of h * bytesPerLine() bytes
+    arr = np.frombuffer(ptr, dtype=np.uint8, count=h * qimage.bytesPerLine())
+    arr = arr.copy().reshape((h, qimage.bytesPerLine()))
     # Work only on the pixel columns (ignore stride padding)
     pixels = arr[:, : w * 4].reshape((h, w, 4))
 
@@ -90,5 +90,6 @@ def apply_levels(qpixmap: QPixmap, lo: int, hi: int, mid: float) -> QPixmap:
 
     arr[:, : w * 4] = pixels.reshape((h, w * 4))
 
-    out_image = QImage(arr.tobytes(), w, h, qimage.bytesPerLine(), QImage.Format_ARGB32)
-    return QPixmap.fromImage(out_image)
+    data = arr.tobytes()
+    out_image = QImage(data, w, h, qimage.bytesPerLine(), QImage.Format_ARGB32)
+    return QPixmap.fromImage(out_image)  # copies the pixels while data is alive

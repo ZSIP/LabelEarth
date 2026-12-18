@@ -10,7 +10,7 @@ abstract: >-
   bidirectional conversion between GIS vector data and YOLO labels, manual and
   AI-assisted annotation (GrabCut, SAM2, SAM-HQ), an expert review workflow,
   and export of images, tiles and ground-truth masks for machine learning.
-  It provides a PyQt5 GUI and a headless Python library (labelearth_core).
+  It provides a PySide6 (Qt 6) GUI and a headless Python library (labelearth_core).
 authors:
   - family-names: Maćków
     given-names: Witold

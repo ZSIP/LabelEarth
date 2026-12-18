@@ -134,8 +134,8 @@ PyPI or GitHub and are not redistributed with LabelEarth.
 
   Package                  License
   -----------------------  ------------------------------------------------
-  PyQt5                    GPL v3 or Riverbank commercial license
-  Qt 5 (PyQt5-Qt5 wheel)   LGPL v3
+  PySide6 (Qt for Python)  LGPL v3 (or Qt commercial license)
+  Qt 6 (in the PySide6 wheels) LGPL v3
   numpy                    BSD 3-Clause
   rasterio                 BSD 3-Clause
   geopandas                BSD 3-Clause
@@ -149,11 +149,12 @@ PyPI or GitHub and are not redistributed with LabelEarth.
   timm                     Apache 2.0
   huggingface_hub          Apache 2.0
 
-PyQt5 note: LabelEarth's own code is MIT-licensed. Because it uses PyQt5,
-any distribution that bundles PyQt5 (for example a frozen executable or an
-installer that ships Qt) must comply with the GPL v3, or with a commercial
-PyQt5 license. This repository does not include PyQt5; the installers
-download it from PyPI.
+PySide6 note: LabelEarth's own code is MIT-licensed. PySide6 and Qt are
+used under the LGPL v3: a distribution that bundles them (for example a frozen
+executable or an installer that ships Qt) must meet the LGPL v3 terms, e.g.
+ship their license texts and let users replace the PySide6/Qt libraries.
+This repository does not include PySide6; the installers download it from
+PyPI.
 
 
 ===============================================================================

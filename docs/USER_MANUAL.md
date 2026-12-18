@@ -184,10 +184,10 @@ bash install_linux.sh --cpu-only       # GUI + SAM2/SAM-HQ, no CUDA needed
 What the script does automatically:
 
 1. Detects the Linux distribution and package manager (apt / dnf / zypper).
-2. Installs the **XCB / X11 / OpenGL** system libraries loaded by the Qt bundled in the PyQt5 wheel. (Qt, GDAL, GEOS and PROJ themselves come bundled in the PyQt5, rasterio, pyproj and shapely wheels.)
+2. Installs the **XCB / X11 / OpenGL** system libraries loaded by the Qt bundled in the PySide6 wheels. (Qt, GDAL, GEOS and PROJ themselves come bundled in the PySide6, rasterio, pyproj and shapely wheels.)
 3. Uses the newest suitable Python found (3.12, 3.11, 3.10, 3.13, then `python3`). If there is none, installs **Python 3.12** — from the deadsnakes PPA on Ubuntu; on other distributions, install Python 3.10+ first.
 4. Creates `labelEarth_env/` (or reuses an existing one) and runs `pip install -e ".[gui]"`.
-5. Compiles `resources.py` from `resources.qrc` with the installed PyQt5.
+5. Compiles `resources.py` from `resources.qrc` with the installed PySide6 (`pyside6-rcc`).
 6. With `--sam`: installs PyTorch (the CUDA build matching the NVIDIA driver reported by `nvidia-smi`, otherwise CPU-only), SAM2 from GitHub (at a fixed commit) and the `[sam]` extra (SAM-HQ, timm, huggingface_hub).
 7. Writes Qt/X11 environment variables into the venv activation script so they are set automatically on every `source labelEarth_env/bin/activate`.
 8. Verifies the installation and prints launch instructions.
@@ -226,7 +226,7 @@ What the script does automatically:
 2. Locates Python 3.10+ via the `py` launcher, `PATH` or the default install folders. If not found, installs **Python 3.12** via `winget`. Falls back to downloading the installer from python.org if `winget` is unavailable.
 3. Creates `labelEarth_env\` with `python -m venv` (or reuses an existing one).
 4. Runs `pip install -e ".[gui]"`.
-5. Compiles `resources.py` from `resources.qrc` using `pyrcc5` from the installed PyQt5, so the Qt resource format matches the installed Qt version. (`resources.py` is not stored in the repository; if it is missing, the application also builds it on first start.)
+5. Compiles `resources.py` from `resources.qrc` using `pyside6-rcc` from the installed PySide6, so the Qt resource format matches the installed Qt version. (`resources.py` is not stored in the repository; if it is missing, the application also builds it on first start.)
 6. With `-Sam`: installs PyTorch from the PyTorch package index (a CUDA build matching the NVIDIA driver, otherwise CPU-only — PyPI has only CPU builds for Windows), SAM2 from GitHub and the `[sam]` extra.
 7. Creates `launch_labelearth.bat` and `launch_labelearth.ps1` in the repository root.
 8. Verifies the installation and prints launch instructions. Any failed step stops the script with an error message.
@@ -243,7 +243,7 @@ or
 powershell -ExecutionPolicy Bypass -File launch_labelearth.ps1
 ```
 
-> **Note:** On native Windows, PyQt5 uses the Windows platform plugin — no X11 server is required. If you are running inside WSL2, use `install_linux.sh` from the WSL2 terminal instead.
+> **Note:** On native Windows, PySide6 uses the Windows platform plugin — no X11 server is required. If you are running inside WSL2, use `install_linux.sh` from the WSL2 terminal instead.
 
 ### 2.3 AI weights (SAM2 / SAM-HQ)
 
@@ -1855,7 +1855,7 @@ flowchart TD
 qt.qpa.plugin: Could not load the Qt platform plugin "xcb"
 ```
 
-**Solution:** rerun the installer without `--skip-sys`; it installs the XCB/X11 libraries needed by the Qt bundled with PyQt5:
+**Solution:** rerun the installer without `--skip-sys`; it installs the XCB/X11 libraries needed by the Qt bundled with PySide6:
 ```bash
 bash install_linux.sh
 ```

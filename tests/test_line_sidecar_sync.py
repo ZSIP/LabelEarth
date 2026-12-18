@@ -58,7 +58,7 @@ def test_null_entries_are_skipped(tmp_path):
     assert len(seg.read_text().splitlines()) == 1
 
 
-pytest.importorskip("PyQt5")
+pytest.importorskip("PySide6")
 
 
 def test_gui_save_realigns_sidecar(tmp_path):

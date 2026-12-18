@@ -8,7 +8,7 @@
 #   • Fedora, openSUSE and other apt/dnf/zypper distros — best effort
 #
 # What this script does:
-#   1. Installs the system libraries needed by the PyQt5 wheels (XCB / X11)
+#   1. Installs the system libraries needed by the PySide6 wheels (XCB / X11)
 #      and, if no Python >= 3.10 is present, Python 3.12 (deadsnakes PPA on Ubuntu)
 #   2. Creates (or reuses) the virtual environment ./labelEarth_env/
 #   3. Installs the Python packages of the pyproject.toml [gui] extra
@@ -159,7 +159,7 @@ find_python() {
 # ---------------------------------------------------------------------------
 # Step 1 — System packages
 # ---------------------------------------------------------------------------
-# PyQt5, rasterio, geopandas, pyproj and shapely are installed as wheels that
+# PySide6, rasterio, geopandas, pyproj and shapely are installed as wheels that
 # bundle Qt, GDAL, GEOS and PROJ, so only the libraries the bundled Qt loads
 # from the system (XCB, X11, OpenGL, fonts) are needed here.
 if [[ "$OPT_SKIP_SYS" -eq 0 ]]; then
@@ -194,7 +194,7 @@ if [[ "$OPT_SKIP_SYS" -eq 0 ]]; then
         sudo apt-get install -y --no-install-recommends "${PY_SYS}-venv" \
             || warn "Could not install ${PY_SYS}-venv; venv creation may fail."
 
-        # ---- XCB / X11 libraries loaded by the Qt in the PyQt5 wheel ----
+        # ---- XCB / X11 libraries loaded by the Qt in the PySide6 wheel ----
         info "Installing XCB / X11 libraries…"
         sudo apt-get install -y --no-install-recommends \
             libxcb1 libxcb-xinerama0 libxcb-cursor0 libxcb-randr0 \
@@ -230,7 +230,7 @@ if [[ "$OPT_SKIP_SYS" -eq 0 ]]; then
             gcc gcc-c++ make git curl \
             python311 python311-devel python311-pip \
             libxcb1 libxcb-util1 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
-            libxcb-icccm4 libxcb-xinerama0 libxkbcommon-x11-0 \
+            libxcb-icccm4 libxcb-xinerama0 libxcb-cursor0 libxkbcommon-x11-0 \
             Mesa-libGL1 Mesa-libEGL1 fontconfig dejavu-fonts \
             || warn "Some packages could not be installed."
         success "zypper packages installed."
@@ -289,23 +289,30 @@ header "Installing Python packages  (GUI + geo extras)"
 info "Running: pip install -e '.[gui]'"
 python -m pip install -e ".[gui]"
 
+# Older LabelEarth versions used PyQt5; it is not needed any more.
+if python -m pip show PyQt5 &>/dev/null; then
+    info "Removing PyQt5 left over from an older LabelEarth installation…"
+    python -m pip uninstall -y PyQt5 PyQt5-Qt5 PyQt5-sip \
+        || warn "Could not remove PyQt5 (it is not used by LabelEarth any more)."
+fi
+
 success "Core packages installed."
 
 # ---------------------------------------------------------------------------
 # Step 4b — Compile Qt resources for the installed Qt version
 # ---------------------------------------------------------------------------
 # resources.py is not stored in the repository: it is generated from
-# resources.qrc.  Compiling it with the venv's own pyrcc5 makes its binary
-# format match the installed Qt5 build (a mismatch leaves :/strings empty and
-# raises AssertionError "Missing string id").  If this step fails, the
-# application compiles the resources itself on first start.
+# resources.qrc.  Compiling it with the venv's own pyside6-rcc makes it match
+# the installed PySide6 (a resources.py built for PyQt5 is not usable: it would
+# load PyQt5 next to PySide6).  If this step fails, the application compiles
+# the resources itself on first start.
 header "Compiling Qt resources"
 
-if python -m PyQt5.pyrcc_main resources.qrc -o resources.py; then
+if "$VENV_DIR/bin/pyside6-rcc" resources.qrc -o resources.py; then
     success "Qt resources compiled (resources.py)."
 else
     warn "Could not compile resources.py — the application will try again on first start."
-    warn "To compile manually:  $VENV_DIR/bin/pyrcc5 resources.qrc -o resources.py"
+    warn "To compile manually:  $VENV_DIR/bin/pyside6-rcc resources.qrc -o resources.py"
 fi
 
 # ---------------------------------------------------------------------------
@@ -402,8 +409,8 @@ ENV_SCRIPT="$ACTIVATE_D/labelearth_qt.sh"
 
 cat > "$ENV_SCRIPT" << 'QTENV'
 # LabelEarth — Qt/X11 environment (auto-sourced on venv activation)
-export QT_QPA_PLATFORM=xcb
-export QT_SELECT=qt5
+# X11 (xcb) by default; LABELEARTH_QPA=wayland tries native Wayland (e.g. WSLg).
+export QT_QPA_PLATFORM="${LABELEARTH_QPA:-xcb}"
 
 # DISPLAY is set by the desktop session, by WSLg and by ssh -X.  Only when it
 # is missing on WSL2 (no WSLg) route X11 to an X server (e.g. VcXsrv) on the
@@ -453,8 +460,8 @@ checks = [
     ("pyproj",                 "pyproj"),
     ("cv2",                    "OpenCV"),
     ("PIL",                    "Pillow"),
-    ("PyQt5.QtCore",           "PyQt5"),
-    ("PyQt5.QtWidgets",        "PyQt5.QtWidgets"),
+    ("PySide6.QtCore",         "PySide6"),
+    ("PySide6.QtWidgets",      "PySide6.QtWidgets"),
 ]
 sam_checks = [
     ("torch",                  "PyTorch"),

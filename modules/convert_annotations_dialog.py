@@ -8,7 +8,7 @@ Dialog for converting annotation format:
 
 import os
 
-from PyQt5.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog,
     QVBoxLayout,
     QHBoxLayout,
@@ -22,7 +22,7 @@ from PyQt5.QtWidgets import (
     QTextEdit,
     QDialogButtonBox,
 )
-from PyQt5.QtGui import QFont
+from PySide6.QtGui import QFont
 
 from libs.annotation_converter import convert_directory
 from modules.task_worker import TaskWorker

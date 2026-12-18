@@ -34,8 +34,9 @@ test_x11() {
 setup_environment() {
     echo "--- Environment Setup ---"
     
-    # Set Qt platform and base settings
-    export QT_SELECT=qt5
+    # Qt platform plugin: X11 (xcb) by default; LABELEARTH_QPA=wayland tries
+    # native Wayland (e.g. under WSLg) instead.
+    local qpa="${LABELEARTH_QPA:-xcb}"
 
     # Qt on WSL requires a private XDG runtime dir with 0700 permissions.
     # /mnt/wslg/runtime-dir is often 0777, which makes Qt refuse to use it.
@@ -50,7 +51,7 @@ setup_environment() {
     # Check if we're in WSL
     if grep -qEi "(Microsoft|WSL)" /proc/version 2>/dev/null; then
         echo "🐧 Detected WSL environment"
-        export QT_QPA_PLATFORM=xcb
+        export QT_QPA_PLATFORM="$qpa"
         if [ -z "$DISPLAY" ]; then
             # No WSLg: use an X server (e.g. VcXsrv) on the Windows host,
             # which is the default gateway of the WSL2 network.
@@ -63,8 +64,7 @@ setup_environment() {
             unset LIBGL_ALWAYS_INDIRECT
         fi
     else
-        # For native Linux, try wayland first, fallback to xcb
-        export QT_QPA_PLATFORM=xcb
+        export QT_QPA_PLATFORM="$qpa"
     fi
     
     # Check if we're connected via SSH
@@ -100,7 +100,7 @@ try_fallbacks() {
 import sys
 sys.path.insert(0, '$(dirname $0)')
 try:
-    from PyQt5.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
     app = QApplication([])
     print('✅ $platform platform works')
     exit(0)
@@ -119,12 +119,11 @@ regenerate_resources() {
     echo "--- Refreshing Qt resources ---"
 
     if [ -f "resources.qrc" ]; then
-        if command_exists pyrcc5; then
+        if command_exists pyside6-rcc; then
             echo "🧩 Regenerating resources.py from resources.qrc"
-            pyrcc5 resources.qrc -o resources.py
+            pyside6-rcc resources.qrc -o resources.py
         else
-            echo "⚠️ pyrcc5 not found; trying PyQt5 module fallback"
-            python3 -m PyQt5.pyrcc_main resources.qrc -o resources.py
+            echo "⚠️ pyside6-rcc not found; the application compiles resources.py on start"
         fi
     else
         echo "⚠️ resources.qrc not found; skipping resource regeneration"
@@ -137,7 +136,7 @@ import sys
 sys.path.insert(0, os.getcwd())
 try:
     import resources
-    from PyQt5.QtCore import QFile, QIODevice, QCoreApplication
+    from PySide6.QtCore import QFile, QIODevice, QCoreApplication
 
     app = QCoreApplication.instance() or QCoreApplication([])
     res = QFile(':/strings')
@@ -175,12 +174,12 @@ main() {
     echo "--- Testing Environment ---"
     test_x11
     
-    # Test PyQt5 import
-    echo "🧪 Testing PyQt5 import..."
-    if python3 -c "from PyQt5.QtWidgets import QApplication; print('✅ PyQt5 import successful')" 2>/dev/null; then
-        echo "✅ PyQt5 imports successfully"
+    # Test PySide6 import
+    echo "🧪 Testing PySide6 import..."
+    if python3 -c "from PySide6.QtWidgets import QApplication; print('✅ PySide6 import successful')" 2>/dev/null; then
+        echo "✅ PySide6 imports successfully"
     else
-        echo "❌ PyQt5 import failed, trying fallbacks..."
+        echo "❌ PySide6 import failed, trying fallbacks..."
         try_fallbacks
     fi
 

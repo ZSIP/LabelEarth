@@ -195,7 +195,7 @@ print(tracker.get_stats())   # {'total': …, 'modified': …, 'rejected': …, 
 |-------|---------|----------------|
 | minimal (OBB/seg IO only) | `pip install -e .` | numpy, rasterio |
 | headless geo | `pip install -e ".[geo]"` | + geopandas, shapely, pyproj, opencv, Pillow |
-| GUI | `pip install -e ".[gui]"` | + PyQt5 (everything in geo) |
+| GUI | `pip install -e ".[gui]"` | + PySide6 (everything in geo) |
 | SAM2 / SAM-HQ | `pip install -e ".[sam]"` | + torch, torchvision, segment-anything-hq, timm, huggingface_hub |
 | everything | `pip install -e ".[all]"` | all of the above |
 
@@ -228,7 +228,7 @@ source labelEarth_env/bin/activate
 python -c "import labelearth_core; print(labelearth_core.__version__)"
 
 # GUI imports
-python -c "from PyQt5.QtWidgets import QApplication; print('Qt OK')"
+python -c "from PySide6.QtWidgets import QApplication; print('Qt OK')"
 
 # Test suite (needs the [dev] extras: pip install -e ".[gui,dev]")
 QT_QPA_PLATFORM=offscreen python -m pytest -q

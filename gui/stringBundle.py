@@ -7,7 +7,7 @@ from gui import qt_resources
 
 qt_resources.load()
 
-from PyQt5.QtCore import *
+from PySide6.QtCore import *
 
 
 class StringBundle:
@@ -63,7 +63,7 @@ class StringBundle:
             return
 
         text = QTextStream(f)
-        text.setCodec("UTF-8")
+        text.setEncoding(QStringConverter.Utf8)
 
         while not text.atEnd():
             line = text.readLine().strip()

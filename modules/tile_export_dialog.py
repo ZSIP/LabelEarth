@@ -8,8 +8,8 @@ Only available for segmentation projects.
 
 import os
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import (
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
     QButtonGroup,
     QDialog,
     QDialogButtonBox,
@@ -109,7 +109,7 @@ class TileExportDialog(QDialog):
         fmt_row.addStretch()
         tile_lay.addRow("Channel format:", fmt_row)
 
-        from PyQt5.QtWidgets import QCheckBox
+        from PySide6.QtWidgets import QCheckBox
 
         self._worldfile_cb = QCheckBox("Create world file (.pgw)")
         self._worldfile_cb.setChecked(True)
@@ -240,7 +240,7 @@ class TileExportDialog(QDialog):
     # ------------------------------------------------------------------
 
     def _make_dir_row(self, label_text: str, default_path: str):
-        from PyQt5.QtWidgets import QLineEdit
+        from PySide6.QtWidgets import QLineEdit
 
         container = QWidget()
         lay = QHBoxLayout(container)
@@ -431,7 +431,7 @@ class TileExportDialog(QDialog):
 
 
 def _make_combo(channels):
-    from PyQt5.QtWidgets import QComboBox
+    from PySide6.QtWidgets import QComboBox
 
     combo = QComboBox()
     for ch in channels:

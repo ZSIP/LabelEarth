@@ -5,9 +5,9 @@ UI Setup Module - Handles creation and configuration of all UI widgets
 """
 
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from gui.label_tree_widget import LabelTreeWidget
 from gui.zoomWidget import ZoomWidget
@@ -17,7 +17,7 @@ from gui.histogram_widget import HistogramWidget
 class ResizeEventFilter(QObject):
     """Event filter to detect widget resize events"""
 
-    resized = pyqtSignal()
+    resized = Signal()
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Resize:

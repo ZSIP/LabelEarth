@@ -7,9 +7,9 @@ Annotation Manager Module - Handles annotation loading, saving, and state manage
 import logging
 import os
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from libs.yolo_obb_io import YOLOOBBWriter
 from libs.yolo_coords import image_shape

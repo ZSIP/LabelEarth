@@ -1,9 +1,9 @@
 import math
 import os
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from gui.shape import Shape, SegmentationShape
 from gui.lib import distance, polygon_area_px, polyline_length, format_area_m2
@@ -19,14 +19,14 @@ CURSOR_CROSS = Qt.CrossCursor
 
 
 class Canvas(QWidget):
-    zoomRequest = pyqtSignal(int)
-    scrollRequest = pyqtSignal(int, int)
-    newShape = pyqtSignal()
-    selectionChanged = pyqtSignal(bool)
-    shapeMoved = pyqtSignal()
-    drawingPolygon = pyqtSignal(bool)
-    navigateLabel = pyqtSignal(int)  # -1 = previous, +1 = next
-    measureValueChanged = pyqtSignal(str)  # live/finished measurement readout text
+    zoomRequest = Signal(int)
+    scrollRequest = Signal(int, object)  # delta, Qt.Orientation
+    newShape = Signal()
+    selectionChanged = Signal(bool)
+    shapeMoved = Signal()
+    drawingPolygon = Signal(bool)
+    navigateLabel = Signal(int)  # -1 = previous, +1 = next
+    measureValueChanged = Signal(str)  # live/finished measurement readout text
 
     CREATE, EDIT = list(range(2))
 
@@ -423,7 +423,7 @@ class Canvas(QWidget):
 
     def _measureMousePress(self, ev):
         if ev.button() == Qt.LeftButton:
-            pos = self.transformPos(ev.pos())
+            pos = self.transformPos(ev.position().toPoint())
             if self.pixmap is not None and self.outOfPixmap(pos):
                 # Clamp to the image bounds (simpler/more robust here than
                 # intersectionPoint(), which assumes a line actually crossing
@@ -580,11 +580,13 @@ class Canvas(QWidget):
 
     def transformPos(self, point):
         """Convert from widget-space coordinates to image-space coordinates."""
-        return point / self.scale - self.offsetToCenter()
+        # QPoint / scale rounds to whole pixels (as with PyQt5); PySide6 does not
+        # convert QPoint to QPointF implicitly, so do it before the subtraction.
+        return QPointF(point / self.scale) - self.offsetToCenter()
 
     def mouseMoveEvent(self, ev):
         """Update line with last point and current coordinates."""
-        pos = self.transformPos(ev.pos())
+        pos = self.transformPos(ev.position().toPoint())
         self._lastMousePos = pos  # used by brush cursor overlay
 
         # Update coordinates in status bar if image is opened
@@ -664,7 +666,7 @@ class Canvas(QWidget):
             # Handle panning mode (dragging background)
             if self.panMode:
                 # Work in widget coordinates (screen pixels) not transformed coordinates
-                delta = ev.pos() - self.panStartPos
+                delta = ev.position().toPoint() - self.panStartPos
                 # For panning, we want direct 1:1 movement, so we directly adjust scrollbars
                 # Dragging right should move view right (shows content to the left), so we subtract delta
                 if self.main_window and (delta.x() != 0 or delta.y() != 0):
@@ -675,7 +677,7 @@ class Canvas(QWidget):
                     h_bar.setValue(h_bar.value() - int(delta.x()))
                     v_bar.setValue(v_bar.value() - int(delta.y()))
 
-                self.panStartPos = ev.pos()
+                self.panStartPos = ev.position().toPoint()
                 return
             elif self.selectedVertex():
                 self.boundedMoveVertex(pos, ev.modifiers())
@@ -794,7 +796,7 @@ class Canvas(QWidget):
         if self.measuring:
             self._measureMousePress(ev)
             return
-        pos = self.transformPos(ev.pos())
+        pos = self.transformPos(ev.position().toPoint())
 
         if ev.button() == Qt.LeftButton:
             if self.drawing():
@@ -854,7 +856,7 @@ class Canvas(QWidget):
                 if not clicked_on_shape and self.editing():
                     self.deSelectShape()
                     self.panMode = True
-                    self.panStartPos = ev.pos()  # Store screen position for panning
+                    self.panStartPos = ev.position().toPoint()  # Store screen position for panning
                     self.overrideCursor(CURSOR_MOVE)
                 else:
                     # Capture before-state for undo right when drag starts
@@ -911,20 +913,20 @@ class Canvas(QWidget):
 
         # Finalise (or discard as a single click) freehand segmentation drawing
         if ev.button() == Qt.LeftButton and self._freehandDrawing:
-            self._finalizeFreehand(self.transformPos(ev.pos()))
+            self._finalizeFreehand(self.transformPos(ev.position().toPoint()))
             return
 
         if ev.button() == Qt.RightButton:
             # ── Overlapping shapes: show "Select shape" submenu first ──────
             if self.editing() and not self.selectedVertex():
-                if self._showOverlapMenu(ev.pos()):
+                if self._showOverlapMenu(ev.position().toPoint()):
                     self._dragBeforeSnapshot = None
                     return
             # ── Segmentation vertex/edge editing (checked first, before the
             #    selectedVertex guard, because hovering on a seg vertex sets hVertex).
             #    Only available in Vertices sub-mode — Object mode reserves RMB
             #    for rotating the whole shape. ──
-            if self.editing() and self.vertex_edit_mode and self._showSegEditMenu(ev.pos()):
+            if self.editing() and self.vertex_edit_mode and self._showSegEditMenu(ev.position().toPoint()):
                 self._dragBeforeSnapshot = None
                 return
             # ── Default context menu (shape copy / label actions) ──────────
@@ -932,7 +934,7 @@ class Canvas(QWidget):
             if not self.selectedVertex():
                 menu = self.menus[bool(self.selectedShapeCopy)]
                 self.restoreCursor()
-                if not menu.exec_(self.mapToGlobal(ev.pos())) and self.selectedShapeCopy:
+                if not menu.exec(self.mapToGlobal(ev.position().toPoint())) and self.selectedShapeCopy:
                     # Cancel the move by deleting the shadow copy.
                     self.selectedShapeCopy = None
                     self.repaint()
@@ -966,7 +968,7 @@ class Canvas(QWidget):
                 self._dragBeforeSnapshot = None
 
         elif ev.button() == Qt.LeftButton:
-            pos = self.transformPos(ev.pos())
+            pos = self.transformPos(ev.position().toPoint())
             # In segmentation/freehand mode each click is handled entirely via press;
             # the release must not add a duplicate vertex.
             if (
@@ -1229,7 +1231,6 @@ class Canvas(QWidget):
         p = self._painter
         p.begin(self)
         p.setRenderHint(QPainter.Antialiasing)
-        p.setRenderHint(QPainter.HighQualityAntialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
 
         # Draw status background before drawing the image
@@ -1726,10 +1727,9 @@ class Canvas(QWidget):
 
         img = self._brushMask.convertToFormat(QImage.Format_ARGB32)
         w, h = img.width(), img.height()
-        ptr = img.bits()
-        ptr.setsize(h * w * 4)
-        # Qt ARGB32 on little-endian: byte order is [B, G, R, A]
-        arr = np.frombuffer(ptr, np.uint8).copy().reshape((h, w, 4))
+        # Qt ARGB32 on little-endian: byte order is [B, G, R, A]; 4-byte
+        # pixels, so ARGB32 scanlines have no padding (bytesPerLine == w * 4).
+        arr = np.frombuffer(img.constBits(), np.uint8, count=h * w * 4).copy().reshape((h, w, 4))
         alpha = arr[:, :, 3]
         mask = np.where(alpha > 127, 255, 0).astype(np.uint8)
 
@@ -1789,11 +1789,12 @@ class Canvas(QWidget):
         if self.pixmap is None:
             return None
 
-        qimg = self.pixmap.toImage().convertToFormat(QImage.Format_RGB888)
-        w_img, h_img = qimg.width(), qimg.height()
-        ptr = qimg.bits()
-        ptr.setsize(h_img * w_img * 3)
-        rgb = np.frombuffer(ptr, np.uint8).copy().reshape((h_img, w_img, 3))
+        from gui.qimage_utils import qimage_to_rgb_numpy
+
+        rgb = qimage_to_rgb_numpy(self.pixmap.toImage())
+        if rgb is None:
+            return None
+        h_img, w_img = rgb.shape[:2]
 
         rx1 = max(0, min(int(round(min(x1, x2))), w_img - 1))
         ry1 = max(0, min(int(round(min(y1, y2))), h_img - 1))
@@ -2067,7 +2068,7 @@ class Canvas(QWidget):
                 act.setFont(font)
             actions[act] = shape
 
-        chosen = menu.exec_(self.mapToGlobal(widget_pos))
+        chosen = menu.exec(self.mapToGlobal(widget_pos))
         if chosen is not None and chosen in actions:
             shape = actions[chosen]
             self.selectShape(shape)
@@ -2136,7 +2137,7 @@ class Canvas(QWidget):
             menu = QMenu(self)
             act_del = menu.addAction(f"Delete vertex  ({idx + 1}/{n})")
             act_del.setEnabled(n > 3)
-            chosen = menu.exec_(self.mapToGlobal(widget_pos))
+            chosen = menu.exec(self.mapToGlobal(widget_pos))
             if chosen == act_del and n > 3:
                 from gui.history import ShapeSnapshot, VertexEditCommand
 
@@ -2166,7 +2167,7 @@ class Canvas(QWidget):
             pt = QPointF(self.hEdgePoint)  # snapshot before state changes
             menu = QMenu(self)
             act_add = menu.addAction("Add vertex here")
-            chosen = menu.exec_(self.mapToGlobal(widget_pos))
+            chosen = menu.exec(self.mapToGlobal(widget_pos))
             if chosen == act_add:
                 from gui.history import ShapeSnapshot, VertexEditCommand
 
@@ -2251,22 +2252,13 @@ class Canvas(QWidget):
         return super(Canvas, self).minimumSizeHint()
 
     def wheelEvent(self, ev):
-        qt_version = 4 if hasattr(ev, "delta") else 5
-        if qt_version == 4:
-            if ev.orientation() == Qt.Vertical:
-                v_delta = ev.delta()
-                h_delta = 0
-            else:
-                h_delta = ev.delta()
-                v_delta = 0
-        else:
-            delta = ev.angleDelta()
-            h_delta = delta.x()
-            v_delta = delta.y()
+        delta = ev.angleDelta()
+        h_delta = delta.x()
+        v_delta = delta.y()
 
         mods = ev.modifiers()
         # Zoom by default, scroll when Shift is held
-        if Qt.ShiftModifier == int(mods):
+        if mods == Qt.ShiftModifier:
             # Scroll when Shift is held
             v_delta and self.scrollRequest.emit(v_delta, Qt.Vertical)
             h_delta and self.scrollRequest.emit(h_delta, Qt.Horizontal)

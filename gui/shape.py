@@ -5,8 +5,8 @@ import math
 import numpy as np
 
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
 
 from gui.lib import distance, generateColorByText, polygon_area_px, format_area_m2
 

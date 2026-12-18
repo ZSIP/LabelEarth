@@ -15,7 +15,7 @@ definitions in `actions/`.
 | `modules/` | Parts of the main window: mixins, menu dialogs, background workers | yes |
 | `actions/` | QAction definitions (`action_manager.py`) | yes |
 
-`libs/` must not import PyQt5 (checked by `tests/test_headless_core.py`), so
+`libs/` must not import Qt (PySide6; checked by `tests/test_headless_core.py`), so
 GUI code depends on `libs/`, never the other way round. The dialogs only collect
 parameters; the work itself is done by `libs/` functions, run in a background
 thread by `task_worker.py`.

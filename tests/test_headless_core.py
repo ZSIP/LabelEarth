@@ -1,4 +1,4 @@
-"""``libs`` and ``labelearth_core`` must import without PyQt5 (headless use)."""
+"""``libs`` and ``labelearth_core`` must import without Qt (headless use)."""
 
 import os
 import subprocess
@@ -9,10 +9,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _SCRIPT = r"""
 import importlib, pkgutil, sys
 
+_QT_PACKAGES = ("PySide6", "PyQt5", "PyQt6", "shiboken6")
+
 class _BlockQt:
     def find_spec(self, name, path=None, target=None):
-        if name == "PyQt5" or name.startswith("PyQt5."):
-            raise ImportError("PyQt5 is blocked in this test")
+        if name.split(".")[0] in _QT_PACKAGES:
+            raise ImportError(name + " is blocked in this test")
         return None
 
 sys.meta_path.insert(0, _BlockQt())
@@ -37,4 +39,4 @@ def test_libs_and_core_import_without_qt():
         timeout=120,
     )
     assert result.returncode == 0, result.stderr
-    assert not any(m.startswith("PyQt5") for m in result.stdout.split())
+    assert "blocked" not in result.stderr

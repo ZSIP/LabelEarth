@@ -1,7 +1,7 @@
 # Running LabelEarth under WSL2 / X11 — setup and troubleshooting
 
 This guide covers the display setup for the LabelEarth GUI on Linux and WSL2.
-On native Windows nothing here is needed: PyQt5 uses the Windows platform plugin.
+On native Windows nothing here is needed: PySide6 uses the Windows platform plugin.
 
 The steps below assume the standard installation:
 
@@ -67,7 +67,7 @@ xset q          # prints the X server settings if DISPLAY works
 
 ### `qt.qpa.plugin: Could not load the Qt platform plugin "xcb"`
 
-The XCB libraries used by the Qt bundled in the PyQt5 wheel are missing.
+The XCB libraries used by the Qt bundled in the PySide6 wheels are missing.
 Rerun the installer **without** `--skip-sys`:
 
 ```bash
@@ -84,8 +84,8 @@ QT_DEBUG_PLUGINS=1 ./launch_labelearth.sh 2>&1 | grep -i "cannot load\|not found
 ```
 
 Do **not** set `QT_PLUGIN_PATH` or `QT_QPA_PLATFORM_PLUGIN_PATH` to the system Qt
-plugins (`/usr/lib/x86_64-linux-gnu/qt5/plugins`), and do not install `python3-pyqt5`
-or `qt5-default`. PyQt5 from pip brings its own Qt; mixing it with the system Qt is
+plugins (e.g. `/usr/lib/x86_64-linux-gnu/qt6/plugins`), and do not install the system
+`python3-pyside6` or Qt packages for it. PySide6 from pip brings its own Qt; mixing it with the system Qt is
 a common cause of this error. Unset these variables if they are set in `~/.bashrc`.
 
 ### `cannot connect to X server` / `could not connect to display`
@@ -116,7 +116,24 @@ LIBGL_ALWAYS_SOFTWARE=1 QT_OPENGL=software ./launch_labelearth.sh
 ### Missing icons or texts in the GUI
 
 `resources.py` is generated from `resources.qrc`. The launcher regenerates it on
-each start; you can also run `pyrcc5 -o resources.py resources.qrc` inside the venv.
+each start; you can also run `pyside6-rcc -o resources.py resources.qrc` inside the venv.
+A `resources.py` built by `pyrcc5` for an older (PyQt5) LabelEarth is detected and
+rebuilt automatically.
+
+### Flickering dialogs or slow redraws under WSLg
+
+By default the GUI uses X11 (`xcb`), which WSLg runs through XWayland. With Qt 6 you
+can try the native Wayland backend of WSLg instead:
+
+```bash
+LABELEARTH_QPA=wayland ./launch_labelearth.sh
+```
+
+Under Wayland an application cannot position its own windows, so dialogs may open
+in a different place. If it works worse, start without the variable (X11 again).
+Slow directory listings usually come from data on the Windows drives (`/mnt/c`,
+`/mnt/e`, …), which WSL2 reaches over a network protocol: keep large datasets on
+the WSL file system (e.g. under `~`) or run LabelEarth natively on Windows.
 
 ---
 
@@ -127,6 +144,6 @@ Run inside the activated `labelEarth_env` and include the output in bug reports:
 ```bash
 echo "DISPLAY=$DISPLAY  QT_QPA_PLATFORM=$QT_QPA_PLATFORM"
 ls -d /mnt/wslg 2>/dev/null || echo "no WSLg"
-python -c "import PyQt5.QtCore as c; print('Qt', c.QT_VERSION_STR, 'PyQt', c.PYQT_VERSION_STR)"
+python -c "import PySide6, PySide6.QtCore as c; print('Qt', c.qVersion(), 'PySide6', PySide6.__version__)"
 xset q >/dev/null 2>&1 && echo "X11 OK" || echo "X11 connection failed"
 ```

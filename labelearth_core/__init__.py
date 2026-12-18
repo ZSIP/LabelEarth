@@ -2,7 +2,7 @@
 """labelEarth Core — headless annotation processing library.
 
 This package exposes all data-processing functionality of labelEarth
-without any dependency on PyQt5 or a display server.  It can be used
+without any dependency on Qt (PySide6) or a display server.  It can be used
 in batch pipelines, Jupyter notebooks, cloud environments, or any
 Python script that needs to read, write or convert geospatial annotation
 files.

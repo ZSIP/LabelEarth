@@ -1,9 +1,9 @@
 import hashlib
 import logging
 from math import sqrt
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 # Register compiled Qt resources (builds resources.py on first start if missing)
 from gui import qt_resources
@@ -58,7 +58,7 @@ def addActions(widget, actions):
 
 
 def labelValidator():
-    return QRegExpValidator(QRegExp(r"^[^ \t].+"), None)
+    return QRegularExpressionValidator(QRegularExpression(r"^[^ \t].+"), None)
 
 
 class struct(object):

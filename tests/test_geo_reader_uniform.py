@@ -5,7 +5,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import numpy as np
 import pytest
 import rasterio
-from PyQt5.QtGui import QGuiApplication
+from PySide6.QtWidgets import QApplication
 from rasterio.transform import from_origin
 
 from gui.qimage_utils import load_as_qimage
@@ -13,7 +13,9 @@ from gui.qimage_utils import load_as_qimage
 
 @pytest.fixture(scope="module")
 def qapp():
-    app = QGuiApplication.instance() or QGuiApplication([])
+    # A QApplication, not a bare QGuiApplication: PySide6 keeps the first
+    # application object for the whole session, and later tests create widgets.
+    app = QApplication.instance() or QApplication([])
     yield app
 
 

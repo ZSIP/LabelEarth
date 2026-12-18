@@ -9,9 +9,9 @@ import os
 from collections import OrderedDict
 from threading import Lock, Thread
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from libs.geo_reader import is_geo_file
 from gui.qimage_utils import load_as_qimage

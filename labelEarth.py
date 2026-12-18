@@ -6,9 +6,9 @@ import sys
 
 from functools import partial
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 # Add internal libs
 from libs.constants import (
@@ -755,15 +755,15 @@ class MainWindow(
         # Do NOT restore window state to keep dock widgets always visible
 
         # Handle window geometry - only set if not maximized
-        size = settings.get(SETTING_WIN_SIZE, QSize(600, 500))
+        size = _as_qsize(settings.get(SETTING_WIN_SIZE), QSize(600, 500))
         position = QPoint(0, 0)
-        saved_position = settings.get(SETTING_WIN_POSE, position)
+        saved_position = _as_qpoint(settings.get(SETTING_WIN_POSE), position)
 
         # Only restore size and position if not maximized
         if not self.isMaximized():
             # Fix the multiple monitors issue
-            for i in range(QApplication.desktop().screenCount()):
-                if QApplication.desktop().availableGeometry(i).contains(saved_position):
+            for screen in QGuiApplication.screens():
+                if screen.availableGeometry().contains(saved_position):
                     position = saved_position
                     break
             self.resize(size)
@@ -774,11 +774,11 @@ class MainWindow(
             projectPath = settings.get(SETTING_LAST_PROJECT)
         if projectPath and os.path.isfile(projectPath):
             self.queueEvent(partial(self.openProject, projectPath))
-        Shape.line_color = self.lineColor = QColor(
-            settings.get(SETTING_LINE_COLOR, DEFAULT_LINE_COLOR)
+        Shape.line_color = self.lineColor = _as_qcolor(
+            settings.get(SETTING_LINE_COLOR), DEFAULT_LINE_COLOR
         )
-        Shape.fill_color = self.fillColor = QColor(
-            settings.get(SETTING_FILL_COLOR, DEFAULT_FILL_COLOR)
+        Shape.fill_color = self.fillColor = _as_qcolor(
+            settings.get(SETTING_FILL_COLOR), DEFAULT_FILL_COLOR
         )
         self.canvas.setDrawingColor(self.lineColor)
 
@@ -925,7 +925,7 @@ class MainWindow(
 
     def ensureDockWidgetsVisible(self):
         """Ensure all dock widgets are visible when no saved state exists"""
-        from PyQt5.QtCore import Qt
+        from PySide6.QtCore import Qt
 
         docks = []
         if hasattr(self, "infodock"):
@@ -1363,7 +1363,7 @@ class MainWindow(
             menu.addAction(action)
 
     def popLabelListMenu(self, point):
-        self.menus.labelList.exec_(self.labelList.mapToGlobal(point))
+        self.menus.labelList.exec(self.labelList.mapToGlobal(point))
 
     def copyCoordinates(self):
         """Copy normalized coordinates of selected label to clipboard"""
@@ -1417,7 +1417,7 @@ class MainWindow(
                 class_names.append(name)
 
         if not class_names:
-            from PyQt5.QtWidgets import QMessageBox
+            from PySide6.QtWidgets import QMessageBox
 
             QMessageBox.information(
                 self, "Class Colors", "No classes defined. Open a project first."
@@ -1425,7 +1425,7 @@ class MainWindow(
             return
 
         dlg = ClassColorsDialog(class_names, parent=self)
-        if dlg.exec_() == QDialog.Accepted:
+        if dlg.exec() == QDialog.Accepted:
             _lib._custom_class_colors.clear()
             _lib._custom_class_colors.update(dlg.get_overrides())
             self._refresh_shape_colors()
@@ -1631,7 +1631,7 @@ class MainWindow(
             return
 
         # Replace points in-place on the shape
-        from PyQt5.QtCore import QPointF
+        from PySide6.QtCore import QPointF
         from gui.shape import SegmentationShape
 
         if isinstance(shape, SegmentationShape):
@@ -1802,15 +1802,16 @@ class MainWindow(
         settings = self.settings
         # Save window geometry only if not maximized
         if not self.isMaximized():
-            settings[SETTING_WIN_SIZE] = self.size()
-            settings[SETTING_WIN_POSE] = self.pos()
+            # Plain tuples, not Qt objects: the pickle must not depend on a Qt binding
+            settings[SETTING_WIN_SIZE] = (self.size().width(), self.size().height())
+            settings[SETTING_WIN_POSE] = (self.pos().x(), self.pos().y())
         else:
             # Keep the previous size/position for when window is restored
             pass
         # Do NOT save window state to keep dock widgets always visible
         # settings[SETTING_WIN_STATE] = self.saveState()
-        settings[SETTING_LINE_COLOR] = self.lineColor
-        settings[SETTING_FILL_COLOR] = self.fillColor
+        settings[SETTING_LINE_COLOR] = self.lineColor.getRgb()
+        settings[SETTING_FILL_COLOR] = self.fillColor.getRgb()
         settings[SETTING_RECENT_FILES] = self.recentFiles
 
         # Save last project path
@@ -1905,10 +1906,39 @@ class MainWindow(
             logger.error("Error loading YOLO OBB file %s: %s", txtPath, e)
 
 
+# Settings hold window geometry and colours as plain tuples (files written by
+# the PyQt5 version are read back as tuples too, see libs/settings.py).
+def _as_qsize(value, default):
+    if isinstance(value, QSize):
+        return value
+    try:
+        return QSize(int(value[0]), int(value[1]))
+    except (TypeError, ValueError, IndexError):
+        return default
+
+
+def _as_qpoint(value, default):
+    if isinstance(value, QPoint):
+        return value
+    try:
+        return QPoint(int(value[0]), int(value[1]))
+    except (TypeError, ValueError, IndexError):
+        return default
+
+
+def _as_qcolor(value, default):
+    if isinstance(value, QColor):
+        return QColor(value)
+    try:
+        return QColor(*(int(v) for v in value[:4]))
+    except (TypeError, ValueError):
+        return QColor(default)
+
+
 def get_main_app(argv=None):
     """
     Standard boilerplate Qt application code.
-    Do everything but app.exec_() -- so that we can test the application in one thread
+    Do everything but app.exec() -- so that we can test the application in one thread
 
     Usage: labelEarth.py [project.lbproj]
     Without an argument the last opened project is restored.
@@ -1922,8 +1952,8 @@ def get_main_app(argv=None):
     return app, win
 
 
-# PyQt5 aborts the whole application on an unhandled exception in a slot unless
-# sys.excepthook is overridden; routing it to the default hook only prints it.
+# Route unhandled exceptions in slots to the default hook, which only prints
+# them (PyQt5 used to abort the whole application without this override).
 def except_hook(cls, exception, traceback):
     sys.__excepthook__(cls, exception, traceback)
 
@@ -1931,8 +1961,16 @@ def except_hook(cls, exception, traceback):
 def main():
     """construct main app and run it"""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    app, _win = get_main_app(sys.argv)
-    return app.exec_()
+    app, win = get_main_app(sys.argv)
+    rc = app.exec()
+    # Destroy the window while the QApplication still exists.  Reference cycles
+    # (signal connections, lambdas) keep it alive past main(); PySide6 would then
+    # free its Qt objects during interpreter shutdown, after the application,
+    # and the process could crash on exit.
+    win.deleteLater()
+    del win
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    return rc
 
 
 if __name__ == "__main__":

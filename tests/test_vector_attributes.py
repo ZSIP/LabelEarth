@@ -8,8 +8,8 @@ from unittest.mock import Mock
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PyQt5.QtCore import QCoreApplication, QEvent, QTimer
-from PyQt5.QtWidgets import QApplication
+from PySide6.QtCore import QCoreApplication, QEvent, QTimer
+from PySide6.QtWidgets import QApplication
 
 from libs import vector_schema
 from modules.line_to_yolo_dialog import LineToYoloDialog

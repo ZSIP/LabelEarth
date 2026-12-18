@@ -10,9 +10,9 @@ This module provides file-related functionality including:
 import logging
 import os
 
-from PyQt5.QtWidgets import QApplication, QListWidgetItem
-from PyQt5.QtGui import QImage, QPixmap, QColor
-from PyQt5.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QListWidgetItem
+from PySide6.QtGui import QImage, QPixmap, QColor
+from PySide6.QtCore import Qt
 
 from libs.constants import TXT_EXT
 from libs.segmentation_io import SEG_TXT_EXT
@@ -364,7 +364,7 @@ class FileOperationsMixin:
                     channel_key = self.getCurrentChannelName() or "main"
                     self.histogramWidget.setImage(self.image, channel_key)
 
-            self.canvas.setFocus(True)
+            self.canvas.setFocus()
             QApplication.restoreOverrideCursor()
 
             return True

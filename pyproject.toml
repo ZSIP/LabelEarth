@@ -46,7 +46,7 @@ geo = [
 ]
 # GUI application
 gui = [
-    "PyQt5>=5.15",
+    "PySide6-Essentials>=6.8",
     "geopandas>=0.14",
     "pyproj>=3.6",
     "shapely>=2.0",

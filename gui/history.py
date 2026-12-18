@@ -22,7 +22,7 @@ from __future__ import annotations
 from collections import deque
 from typing import TYPE_CHECKING
 
-from PyQt5.QtCore import QPointF
+from PySide6.QtCore import QPointF
 
 if TYPE_CHECKING:
     pass  # avoid circular import; mw type is MainWindow
@@ -68,7 +68,7 @@ class ShapeSnapshot:
 
     def apply_to(self, shape):
         """Restore mutable state back onto *shape*."""
-        from PyQt5.QtGui import QColor
+        from PySide6.QtGui import QColor
 
         shape.label = self.label
         shape.points = _restore_points(self.points)

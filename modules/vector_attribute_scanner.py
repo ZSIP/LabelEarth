@@ -2,12 +2,12 @@
 
 import os
 
-from PyQt5.QtCore import QObject, QThread, QTimer, pyqtSignal
-from PyQt5.QtWidgets import QApplication
+from PySide6.QtCore import QObject, QThread, QTimer, Signal
+from PySide6.QtWidgets import QApplication
 
 
 class _AttributeWorker(QThread):
-    result = pyqtSignal(int, str, list, list, str)
+    result = Signal(int, str, list, list, str)
 
     def __init__(self, vector_dir, revision, parent=None):
         super().__init__(parent)
@@ -26,9 +26,9 @@ class _AttributeWorker(QThread):
 
 
 class VectorAttributeScanner(QObject):
-    result = pyqtSignal(str, list, list, str)
-    busy_changed = pyqtSignal()
-    log = pyqtSignal(str)
+    result = Signal(str, list, list, str)
+    busy_changed = Signal()
+    log = Signal(str)
 
     def __init__(self, parent=None):
         super().__init__(parent)

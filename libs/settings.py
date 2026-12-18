@@ -4,6 +4,32 @@ import pickle
 
 logger = logging.getLogger(__name__)
 
+# Qt bindings whose value types older versions pickled into the settings file
+# (window size/position as QSize/QPoint, line/fill colours as QColor).
+_QT_BINDINGS = ("PyQt5", "PyQt6", "PySide2", "PySide6")
+
+
+def _qt_value_as_tuple(*args):
+    """Stand-in for a pickled Qt value type: keep its constructor arguments.
+
+    PyQt5 pickles ``QPoint(3, 4)`` as ``QPoint(*(3, 4))``, ``QSize`` and
+    ``QColor`` (r, g, b, a) the same way, so the arguments are the value.
+    """
+    return tuple(args)
+
+
+class _SettingsUnpickler(pickle.Unpickler):
+    """Reads settings files without importing any Qt binding.
+
+    Settings written by the PyQt5 version contain Qt objects; they are loaded
+    as plain tuples, which the GUI converts back (see ``labelEarth.py``).
+    """
+
+    def find_class(self, module, name):
+        if module.split(".")[0] in _QT_BINDINGS:
+            return _qt_value_as_tuple
+        return super().find_class(module, name)
+
 
 class Settings(object):
     def __init__(self):
@@ -34,7 +60,7 @@ class Settings(object):
         try:
             if os.path.exists(self.path):
                 with open(self.path, "rb") as f:
-                    self.data = pickle.load(f)
+                    self.data = _SettingsUnpickler(f).load()
                     return True
         except Exception as exc:
             logger.warning("Loading settings from %s failed: %s", self.path, exc)

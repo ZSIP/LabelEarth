@@ -19,7 +19,7 @@ buffer width can be adjusted later with the Line width control in the main windo
 
 import os
 
-from PyQt5.QtWidgets import (
+from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,

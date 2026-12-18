@@ -8,8 +8,8 @@ can call text(), setText(), setCheckState(state), checkState(),
 setBackground(color), setSelected(selected) without passing column indices.
 """
 
-from PyQt5.QtGui import QBrush, QColor
-from PyQt5.QtWidgets import QTreeWidgetItem
+from PySide6.QtGui import QBrush, QColor
+from PySide6.QtWidgets import QTreeWidgetItem
 
 
 class HashableQListWidgetItem(QTreeWidgetItem):

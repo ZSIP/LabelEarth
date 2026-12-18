@@ -1,7 +1,7 @@
 """Action manager for centralizing all application actions."""
 
 from functools import partial
-from PyQt5.QtWidgets import QWidgetAction
+from PySide6.QtWidgets import QWidgetAction
 
 from gui.lib import newAction, fmtShortcut
 

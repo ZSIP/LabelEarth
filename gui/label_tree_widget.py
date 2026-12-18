@@ -22,9 +22,9 @@ slot is responsible for the actual visibility update (it receives class nodes
 too and handles them by iterating children).
 """
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QBrush, QFont
-from PyQt5.QtWidgets import QAbstractItemView, QHeaderView, QTreeWidget, QTreeWidgetItem
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QBrush, QFont
+from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QTreeWidget, QTreeWidgetItem
 
 from gui.lib import generateColorByText
 

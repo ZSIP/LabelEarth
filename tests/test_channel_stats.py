@@ -20,9 +20,9 @@ import os, sys, time
 root = sys.argv[1]
 sys.path.insert(0, os.getcwd())
 
-from PyQt5.QtCore import QPointF
-from PyQt5.QtGui import QColor, QImage
-from PyQt5.QtWidgets import QApplication
+from PySide6.QtCore import QPointF
+from PySide6.QtGui import QColor, QImage
+from PySide6.QtWidgets import QApplication
 
 main_dir = os.path.join(root, "rgb")
 dsm_dir = os.path.join(root, "dsm")

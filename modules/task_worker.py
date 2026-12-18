@@ -8,7 +8,7 @@ and turns the callbacks into Qt signals.
 
 import traceback
 
-from PyQt5.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 
 class TaskWorker(QThread):
@@ -27,10 +27,10 @@ class TaskWorker(QThread):
             reported as "Unexpected error" and its traceback is printed.
     """
 
-    progress = pyqtSignal(int, int, str)
-    log = pyqtSignal(str)
-    succeeded = pyqtSignal(object)
-    failed = pyqtSignal(str)
+    progress = Signal(int, int, str)
+    log = Signal(str)
+    succeeded = Signal(object)
+    failed = Signal(str)
 
     def __init__(self, func, *args, with_log=False, expected_errors=(), parent=None, **kwargs):
         super().__init__(parent)

@@ -4,7 +4,7 @@
 
 LabelEarth is a Python tool for annotating satellite and aerial orthophoto imagery with **oriented bounding boxes (OBB)** and **segmentation polygons** in YOLO format, and exports them as YOLO labels or as class-index masks for semantic segmentation.
 
-It provides both a full graphical user interface (GUI) built on PyQt5 and a **headless Python library** (`labelearth_core`) that can be used without a display server in batch pipelines, notebooks, or custom applications.
+It provides both a full graphical user interface (GUI) built on PySide6 (Qt 6) and a **headless Python library** (`labelearth_core`) that can be used without a display server in batch pipelines, notebooks, or custom applications.
 
 LabelEarth is developed as a substantially extended fork of [labelImg by Tzutalin](https://github.com/tzutalin/labelImg) (MIT License). Key additions include: project-based dataset management with a review workflow (each image is marked as viewed, modified or rejected), multi-channel image support (RGB + DSM/DTM/NIR), bidirectional conversion between GIS vector data (polygons, lines, points) and YOLO labels, SAM2 and SAM-HQ AI-assisted segmentation, geospatial raster and vector I/O, tile export, and a fully decoupled processing library.
 
@@ -63,7 +63,7 @@ Full documentation is located in the [`docs/`](docs/) directory:
 | Python | 3.10 | tested on 3.10, 3.11 and 3.12 (CI) |
 | numpy | 1.24 | |
 | rasterio | 1.3 | GeoTIFF / ASC raster I/O |
-| PyQt5 | 5.15 | GUI only |
+| PySide6-Essentials | 6.8 | GUI only (Qt 6) |
 | geopandas | 0.14 | geospatial conversion, export |
 | shapely | 2.0 | |
 | pyproj | 3.6 | |
@@ -159,7 +159,7 @@ powershell -ExecutionPolicy Bypass -File install_windows.ps1 -Sam
 powershell -ExecutionPolicy Bypass -File install_windows.ps1 -Sam -CpuOnly
 ```
 
-> On native Windows, PyQt5 uses the Windows platform plugin — no X11 server is required.
+> On native Windows, PySide6 uses the Windows platform plugin — no X11 server is required.
 
 ---
 
@@ -184,7 +184,7 @@ pip install -e ".[gui]"
 
 # 4. Compile the Qt resources (icons, UI strings).
 #    Optional: if resources.py is missing, LabelEarth builds it on first start.
-pyrcc5 -o resources.py resources.qrc
+pyside6-rcc -o resources.py resources.qrc
 
 # 5. Launch
 python labelEarth.py        # or: labelearth
@@ -675,7 +675,7 @@ GitHub Actions runs the same suite on Python 3.10, 3.11 and 3.12 for every push 
 Copyright (c) 2015–Present Tzutalin (original [labelImg](https://github.com/tzutalin/labelImg))  
 Copyright (c) 2024–Present Witold Maćków, West Pomeranian University of Technology in Szczecin
 
-LabelEarth's own code is MIT-licensed. It uses PyQt5 (GPL v3 / commercial); a distribution that bundles PyQt5 must comply with the GPL v3. This repository does not include PyQt5: the installers download it from PyPI.
+LabelEarth's own code is MIT-licensed. It uses PySide6 and Qt 6 under the LGPL v3; a distribution that bundles them must meet the LGPL v3 terms. This repository does not include PySide6: the installers download it from PyPI.
 
 Third-party material retains its own license. [NOTICE](NOTICE) lists the files derived from labelImg, the bundled icons and the full license texts.
 
@@ -690,8 +690,8 @@ Third-party material retains its own license. [NOTICE](NOTICE) lists the files d
 
 | Component | License |
 |-----------|---------|
-| PyQt5 | GPL v3 / commercial |
-| Qt 5 (`PyQt5-Qt5` wheel) | LGPL v3 |
+| PySide6 (Qt for Python) | LGPL v3 / commercial |
+| Qt 6 (in the PySide6 wheels) | LGPL v3 |
 | numpy, rasterio, geopandas, shapely | BSD 3-Clause |
 | pyproj | MIT |
 | opencv-python-headless | Apache 2.0 (OpenCV 4.5+) |

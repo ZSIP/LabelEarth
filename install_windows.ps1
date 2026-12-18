@@ -16,7 +16,7 @@
       7. Creates .\launch_labelearth.bat and .\launch_labelearth.ps1.
       8. Verifies the installation and prints usage instructions.
 
-    On native Windows, PyQt5 uses the Windows platform plugin - no X11 server
+    On native Windows, PySide6 uses the Windows platform plugin - no X11 server
     is required. If you are running inside WSL2, use install_linux.sh instead.
 
 .PARAMETER Sam
@@ -365,24 +365,36 @@ Write-Header "Installing Python packages  (GUI + geo extras)"
 Write-Info "Running: pip install -e .[gui]"
 Invoke-Native -Exe $VenvPython -Arguments @("-m", "pip", "install", "-e", ".[gui]") -What "pip install -e .[gui]"
 
+# Older LabelEarth versions used PyQt5; it is not needed any more.
+# (checked from Python: redirecting a native command's stderr fails the script
+# in Windows PowerShell 5.1 when $ErrorActionPreference is 'Stop')
+& $VenvPython -c "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec('PyQt5') else 1)"
+if ($LASTEXITCODE -eq 0) {
+    Write-Info "Removing PyQt5 left over from an older LabelEarth installation..."
+    & $VenvPython -m pip uninstall -y PyQt5 PyQt5-Qt5 PyQt5-sip
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warn "Could not remove PyQt5 (it is not used by LabelEarth any more)."
+    }
+}
+
 Write-Ok "Core packages installed."
 
 # ---------------------------------------------------------------------------
 # Step 4b - Compile Qt resources for the installed Qt version
 # ---------------------------------------------------------------------------
 # resources.py is not stored in the repository: it is generated from
-# resources.qrc.  Compiling it with the venv's own pyrcc5 makes its binary
-# format match the installed Qt5 build (a mismatch leaves :/strings empty and
-# raises AssertionError "Missing string id").  If this step fails, the
-# application compiles the resources itself on first start.
+# resources.qrc.  Compiling it with the venv's own pyside6-rcc makes it match
+# the installed PySide6 (a resources.py built for PyQt5 is not usable: it would
+# load PyQt5 next to PySide6).  If this step fails, the application compiles
+# the resources itself on first start.
 Write-Header "Compiling Qt resources"
 
-& $VenvPython -m PyQt5.pyrcc_main resources.qrc -o resources.py
+& (Join-Path $VenvDir "Scripts\pyside6-rcc.exe") resources.qrc -o resources.py
 if ($LASTEXITCODE -eq 0) {
     Write-Ok "Qt resources compiled (resources.py)."
 } else {
     Write-Warn "Could not compile resources.py - the application will try again on first start."
-    Write-Warn "To compile manually:  labelEarth_env\Scripts\pyrcc5.exe resources.qrc -o resources.py"
+    Write-Warn "To compile manually:  labelEarth_env\Scripts\pyside6-rcc.exe resources.qrc -o resources.py"
 }
 
 # ---------------------------------------------------------------------------
@@ -512,8 +524,8 @@ checks = [
     ("pyproj",              "pyproj"),
     ("cv2",                 "OpenCV"),
     ("PIL",                 "Pillow"),
-    ("PyQt5.QtCore",        "PyQt5"),
-    ("PyQt5.QtWidgets",     "PyQt5.QtWidgets"),
+    ("PySide6.QtCore",      "PySide6"),
+    ("PySide6.QtWidgets",   "PySide6.QtWidgets"),
 ]
 sam_checks = [
     ("torch",               "PyTorch"),

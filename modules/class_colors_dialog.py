@@ -7,7 +7,7 @@ and persisted via the application Settings object.
 """
 from functools import partial
 
-from PyQt5.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QHBoxLayout,
@@ -19,8 +19,8 @@ from PyQt5.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PyQt5.QtGui import QColor
-from PyQt5.QtCore import Qt
+from PySide6.QtGui import QColor
+from PySide6.QtCore import Qt
 
 from gui.lib import generateColorByText
 import gui.lib as _lib
@@ -116,7 +116,7 @@ class ClassColorsDialog(QDialog):
         btn.setStyleSheet(_swatch_style(self._current_color(name)))
 
     def _pick_color(self, name: str, swatch: QPushButton):
-        from PyQt5.QtWidgets import QColorDialog
+        from PySide6.QtWidgets import QColorDialog
 
         current = self._current_color(name)
         chosen = QColorDialog.getColor(

@@ -1,6 +1,6 @@
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from gui.lib import labelValidator
 
@@ -88,7 +88,7 @@ class LabelDialog(QDialog):
         if move:
             self.move(QCursor.pos())
 
-        return self.selected_text if self.exec_() else None
+        return self.selected_text if self.exec() else None
 
     def listItemClick(self, tQListWidgetItem):
         text = tQListWidgetItem.text().strip()

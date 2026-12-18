@@ -6,7 +6,7 @@ This module handles label-related operations including:
 - Shape-to-label mapping
 """
 
-from PyQt5.QtCore import Qt
+from PySide6.QtCore import Qt
 
 from gui.hashableQListWidgetItem import HashableQListWidgetItem
 from gui.lib import generateColorByText, polygon_area_px, format_area_m2

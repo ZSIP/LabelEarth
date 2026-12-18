@@ -16,8 +16,8 @@ import tempfile
 from threading import Lock, Thread
 from typing import Iterable, Optional, Tuple
 
-from PyQt5.QtCore import QObject, QPointF, QRectF, Qt, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QImage, QImageReader, QPainter, QPen
+from PySide6.QtCore import QObject, QPointF, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QImage, QImageReader, QPainter, QPen
 
 from libs.geo_reader import is_geo_file
 
@@ -74,7 +74,7 @@ class ImageHeaderCache(QObject):
 
     # Emitted (from the worker thread, delivered queued to the GUI thread)
     # for every path whose header has been read by ``prefetch``.
-    headerRead = pyqtSignal(str)
+    headerRead = Signal(str)
 
     def __init__(self, cache_path: Optional[str] = _CACHE_PATH):
         super().__init__()

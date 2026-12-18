@@ -8,8 +8,8 @@ editProjectDialog, and _applyProject.
 
 import os
 
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QDialog, QFileDialog, QMessageBox, QPushButton
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox, QPushButton
 
 from gui.labelDialog import LabelDialog
 from libs.project import Project
@@ -36,7 +36,7 @@ class ProjectManagerMixin:
         # dialog (which may overwrite a .lbproj file) runs.
         self._flush_stat_to_project()
         dlg = ProjectDialog(parent=self)
-        if dlg.exec_() == QDialog.Accepted:
+        if dlg.exec() == QDialog.Accepted:
             project, project_path = dlg.getResult()
             self._applyProject(project, project_path)
 
@@ -52,7 +52,7 @@ class ProjectManagerMixin:
         dialog.setOption(QFileDialog.DontUseNativeDialog, True)
         self._strip_file_dialog_icons(dialog)
 
-        if dialog.exec_() == QDialog.Accepted:
+        if dialog.exec() == QDialog.Accepted:
             selected_files = dialog.selectedFiles()
             if selected_files:
                 self.openProject(selected_files[0])
@@ -109,7 +109,7 @@ class ProjectManagerMixin:
         dlg = ResolveMissingDirsDialog(
             parent=self, entries=missing, found=found, search_root=search_root
         )
-        if dlg.exec_() != QDialog.Accepted:
+        if dlg.exec() != QDialog.Accepted:
             return False
 
         resolved_any = False
@@ -148,7 +148,7 @@ class ProjectManagerMixin:
             project=self.current_project,
             project_path=self.current_project_path,
         )
-        if dlg.exec_() == QDialog.Accepted:
+        if dlg.exec() == QDialog.Accepted:
             project, project_path = dlg.getResult()
             self._applyProject(project, project_path)
 
@@ -165,7 +165,7 @@ class ProjectManagerMixin:
             current_file_path=getattr(self, "filePath", None),
             parent=self,
         )
-        dlg.exec_()
+        dlg.exec()
 
     def openConvertAnnotationsDialog(self, _value=False):
         """Open the annotation format converter dialog."""
@@ -185,7 +185,7 @@ class ProjectManagerMixin:
             img_dir=img_dir,
             classes=classes,
         )
-        dlg.exec_()
+        dlg.exec()
 
     def openExportAnnotationsDialog(self, _value=False):
         """Open the annotation-results export dialog."""
@@ -196,7 +196,7 @@ class ProjectManagerMixin:
         from modules.export_annotations_dialog import ExportAnnotationsDialog
 
         dlg = ExportAnnotationsDialog(project=project, parent=self)
-        dlg.exec_()
+        dlg.exec()
 
     def exportStatCsv(self, _value=False):
         """Export current project stat data to a CSV file chosen by the user."""
@@ -214,7 +214,7 @@ class ProjectManagerMixin:
         dialog.setOption(QFileDialog.DontUseNativeDialog, True)
         self._strip_file_dialog_icons(dialog)
 
-        if dialog.exec_() != QDialog.Accepted:
+        if dialog.exec() != QDialog.Accepted:
             return
 
         selected_files = dialog.selectedFiles()
@@ -238,7 +238,7 @@ class ProjectManagerMixin:
             raster_dir = project.channels[0].path or ""
 
         dlg = PolygonToYoloDialog(parent=self, raster_dir=raster_dir)
-        dlg.exec_()
+        dlg.exec()
 
     def openLineToYoloDialog(self, _value=False):
         """Open the line/multiline → YOLO segmentation labels dialog."""
@@ -250,7 +250,7 @@ class ProjectManagerMixin:
             raster_dir = project.channels[0].path or ""
 
         dlg = LineToYoloDialog(parent=self, raster_dir=raster_dir)
-        dlg.exec_()
+        dlg.exec()
 
     def openPointToYoloDialog(self, _value=False):
         """Open the point/multipoint → YOLO segmentation labels dialog."""
@@ -262,7 +262,7 @@ class ProjectManagerMixin:
             raster_dir = project.channels[0].path or ""
 
         dlg = PointToYoloDialog(parent=self, raster_dir=raster_dir)
-        dlg.exec_()
+        dlg.exec()
 
     def openYoloToVectorDialog(self, _value=False):
         """Open the YOLO labels → spatial polygons dialog."""
@@ -277,7 +277,7 @@ class ProjectManagerMixin:
                 raster_dir = project.channels[0].path or ""
 
         dlg = YoloToVectorDialog(parent=self, labels_dir=labels_dir, raster_dir=raster_dir)
-        dlg.exec_()
+        dlg.exec()
 
     def openPreliminarySegmentationDialog(self, _value=False):
         """Open the SAM2 preliminary (automatic) segmentation dialog."""
@@ -289,7 +289,7 @@ class ProjectManagerMixin:
             raster_dir = project.channels[0].path or ""
 
         dlg = PreliminarySegDialog(parent=self, raster_dir=raster_dir)
-        dlg.exec_()
+        dlg.exec()
 
     def openTileExportDialog(self, _value=False):
         """Open the tile-export dialog (SEG projects only)."""
@@ -306,7 +306,7 @@ class ProjectManagerMixin:
 
         current_file = getattr(self, "filePath", None)
         dlg = TileExportDialog(project=project, current_file_path=current_file, parent=self)
-        dlg.exec_()
+        dlg.exec()
 
     # ------------------------------------------------------------------
     # Internal

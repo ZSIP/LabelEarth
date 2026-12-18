@@ -5,9 +5,9 @@ Dialogs Module - Handles file dialogs and user interaction dialogs
 """
 import os
 
-from PyQt5.QtGui import *
-from PyQt5.QtCore import *
-from PyQt5.QtWidgets import *
+from PySide6.QtGui import *
+from PySide6.QtCore import *
+from PySide6.QtWidgets import *
 
 from libs.constants import TXT_EXT
 
@@ -26,7 +26,7 @@ class DialogsMixin:
         filenameWithoutExtension = os.path.splitext(self.filePath)[0]
         dlg.selectFile(filenameWithoutExtension)
         dlg.setOption(QFileDialog.DontUseNativeDialog, True)
-        if dlg.exec_():
+        if dlg.exec():
             fullFilePath = dlg.selectedFiles()[0]
             if removeExt:
                 return os.path.splitext(fullFilePath)[0]
@@ -82,7 +82,7 @@ class DialogsMixin:
         )
         menu.addAction(copyFilenameAction)
 
-        menu.exec_(self.fileListWidget.mapToGlobal(point))
+        menu.exec(self.fileListWidget.mapToGlobal(point))
 
     def copyFilePathToClipboard(self, text):
         """Copy text to system clipboard"""

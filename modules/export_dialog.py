@@ -10,8 +10,8 @@ Three export modes:
 
 import os
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import (
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
     QDialog,
@@ -87,7 +87,7 @@ class ExportDialog(QDialog):
         mode_lay.addStretch()
         main.addWidget(mode_group)
 
-        from PyQt5.QtWidgets import QCheckBox
+        from PySide6.QtWidgets import QCheckBox
 
         self._worldfile_cb = QCheckBox("Create world file (.pgw / .jgw)")
         self._worldfile_cb.setChecked(True)
@@ -190,7 +190,7 @@ class ExportDialog(QDialog):
         res_lay.addRow("Target resolution:", res_row)
 
         # CRS row
-        from PyQt5.QtWidgets import QLineEdit
+        from PySide6.QtWidgets import QLineEdit
 
         self._crs_edit = QLineEdit()
         self._crs_edit.setPlaceholderText("e.g. EPSG:2180")
@@ -231,7 +231,7 @@ class ExportDialog(QDialog):
 
     def _make_dir_row(self, label_text: str, default_path: str):
         """Return (QWidget row, QLineEdit) for a directory picker."""
-        from PyQt5.QtWidgets import QLineEdit
+        from PySide6.QtWidgets import QLineEdit
 
         container = QWidget()
         lay = QHBoxLayout(container)
