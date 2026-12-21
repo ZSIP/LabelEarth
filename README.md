@@ -706,20 +706,18 @@ Third-party material retains its own license. [NOTICE](NOTICE) lists the files d
 
 ## Citation
 
-If you use LabelEarth in your research, please cite the article below.
-To cite a specific version of the software, use the metadata in
-[CITATION.cff](CITATION.cff) (GitHub: "Cite this repository").
-The software is archived on Zenodo under the DOI
-[10.5281/zenodo.25337200](https://doi.org/10.5281/zenodo.25337200).
+If you use LabelEarth in your research, please cite the software.
+Use the metadata in [CITATION.cff](CITATION.cff) (GitHub: "Cite this repository")
+or the Zenodo DOI [10.5281/zenodo.25337200](https://doi.org/10.5281/zenodo.25337200),
+which always resolves to the latest version.
 
 ```
-@article{labelearth202x,
-  title   = {LabelEarth: an open-source annotation tool for satellite
-             imagery with oriented bounding box and segmentation support},
-  author  = {Maćków, Witold and Bondarewicz, Malwina},
-  journal = {SoftwareX},
-  year    = {202x},
-  doi     = {10.XXXX/softx.XXXX.XXXXXX}
+@software{labelearth,
+  author    = {Maćków, Witold},
+  title     = {LabelEarth},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25337200},
+  url       = {https://github.com/ZSIP/LabelEarth}
 }
 ```
 
