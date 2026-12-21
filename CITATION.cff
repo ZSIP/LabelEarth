@@ -19,9 +19,9 @@ authors:
     orcid: "https://orcid.org/0000-0003-1905-8854"
 repository-code: "https://github.com/ZSIP/LabelEarth"
 license: MIT
-version: 1.0.0
+version: 1.1.0
 # Fill in on the day of the GitHub release, then add the Zenodo DOI:
-date-released: "2026-12-17"
+date-released: "2026-12-21"
 doi: 10.5281/zenodo.25337200
 keywords:
   - annotation

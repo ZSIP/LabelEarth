@@ -690,8 +690,8 @@ Third-party material retains its own license. [NOTICE](NOTICE) lists the files d
 
 | Component | License |
 |-----------|---------|
-| PySide6 (Qt for Python) | LGPL v3 / commercial |
-| Qt 6 (in the PySide6 wheels) | LGPL v3 |
+| PySide6-Essentials (Qt for Python) and shiboken6 | LGPL v3, GPL v2 or GPL v3 / commercial (used here under the LGPL v3) |
+| Qt 6 (bundled in the PySide6 wheels) | LGPL v3 |
 | numpy, rasterio, geopandas, shapely | BSD 3-Clause |
 | pyproj | MIT |
 | opencv-python-headless | Apache 2.0 (OpenCV 4.5+) |

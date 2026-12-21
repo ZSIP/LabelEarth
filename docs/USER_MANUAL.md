@@ -1,6 +1,6 @@
 # LabelEarth — User Manual
 
-> Version 1.0.0 · December 2026
+> Version 1.1.0 · December 2026
 
 ---
 

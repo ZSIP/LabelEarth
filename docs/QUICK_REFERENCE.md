@@ -250,4 +250,4 @@ python labelEarth.py
 ---
 
 **Last Updated**: 2026-12-14  
-**Version**: 1.0.0
+**Version**: 1.1.0

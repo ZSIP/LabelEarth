@@ -19,6 +19,7 @@ maintainers = [
 keywords = ["annotation", "satellite", "orthophoto", "yolo", "obb", "segmentation", "remote-sensing"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
