@@ -2,8 +2,14 @@ LabelEarth
 Copyright (c) 2024-Present Witold Maćków, West Pomeranian University of Technology in Szczecin
 
 LabelEarth's own code is released under the MIT License (see LICENSE).
-This file lists third-party material that is included in the repository or
-used at runtime, and the licenses that apply to it.
+LabelEarth is based on labelImg by Tzutalin (https://github.com/tzutalin/labelImg),
+used under the MIT License; the labelImg copyright notice is kept in LICENSE.
+
+Third-party material included in this repository (icons) or used at runtime
+(Python packages, model weights) retains its own license. This file lists
+the files derived from labelImg (section 1), the bundled icons with their
+license texts (section 2), the licenses of runtime dependencies (section 3)
+and of model weights (section 4).
 
 
 ===============================================================================

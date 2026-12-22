@@ -675,7 +675,7 @@ GitHub Actions runs the same suite on Python 3.10, 3.11 and 3.12 for every push 
 Copyright (c) 2015–Present Tzutalin (original [labelImg](https://github.com/tzutalin/labelImg))  
 Copyright (c) 2024–Present Witold Maćków, West Pomeranian University of Technology in Szczecin
 
-LabelEarth's own code is MIT-licensed. It uses PySide6 and Qt 6 under the LGPL v3; a distribution that bundles them must meet the LGPL v3 terms. This repository does not include PySide6: the installers download it from PyPI.
+LabelEarth's own code is MIT-licensed. LabelEarth is based on [labelImg](https://github.com/tzutalin/labelImg) by Tzutalin, used under the MIT License; the labelImg copyright notice is kept in [LICENSE](LICENSE). It uses PySide6 and Qt 6 under the LGPL v3; a distribution that bundles them must meet the LGPL v3 terms. This repository does not include PySide6: the installers download it from PyPI.
 
 Third-party material retains its own license. [NOTICE](NOTICE) lists the files derived from labelImg, the bundled icons and the full license texts.
 
